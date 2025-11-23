@@ -3,7 +3,7 @@ package com.d288.jsande66.config;
 import com.d288.jsande66.entities.*;
 import com.d288.jsande66.dao.*;
 //import com.d288.jsande66.controllers.*;
-//import com.d288.jsande66.services.*;
+import com.d288.jsande66.services.*;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.rest.core.config.RepositoryRestConfiguration;
 import org.springframework.data.rest.webmvc.config.RepositoryRestConfigurer;
