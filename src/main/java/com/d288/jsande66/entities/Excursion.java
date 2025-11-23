@@ -7,6 +7,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.util.Date;
+import java.util.Set;
 
 @Entity
 @Table(name = "excursions")
@@ -42,4 +43,7 @@ public class Excursion {
     @ManyToOne
     @JoinColumn(name = "vacation_id", nullable = false, insertable = false, updatable = false)
     private Vacation vacationExcursion;
+
+    @ManyToMany(mappedBy = "excursions")
+    private Set<CartItem> cartItems;
 }

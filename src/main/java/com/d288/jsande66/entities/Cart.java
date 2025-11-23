@@ -27,9 +27,9 @@ public class Cart {
     @Column(name = "party_size")
     private Integer party_size;
 
-//    @Enumerated(EnumType.STRING)
-//    @Column(name = "status")
-//    private StatusType status;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status")
+    private StatusType status;
 
     @Column(name = "order_tracking_number")
     private String orderTrackingNumber;
