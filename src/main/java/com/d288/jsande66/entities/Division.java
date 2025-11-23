@@ -32,7 +32,7 @@ public class Division {
     @UpdateTimestamp
     private Date last_update;
 
-    @Column(name = "country_id")
+    @Column(name = "country_id", nullable = false)
     private Long country_id;
 
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "division")

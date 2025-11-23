@@ -1,7 +1,6 @@
 package com.d288.jsande66.services;
 
 import com.d288.jsande66.dao.CartRepository;
-import com.d288.jsande66.dao.CustomerRepository;
 import com.d288.jsande66.entities.Cart;
 import com.d288.jsande66.entities.CartItem;
 import com.d288.jsande66.entities.Customer;
@@ -33,6 +32,8 @@ public class CheckoutServiceImpl implements CheckoutService{
         String orderTrackingNumber = generateOrderTrackingNumber();
         cart.setOrderTrackingNumber(orderTrackingNumber);
 
+        String errorMessage = "Cart cannot be empty.";
+
         Set<CartItem> cartItems = purchase.getCartItems();
         cartItems.forEach(cartItem -> cart.add(cartItem));
 
@@ -40,7 +41,15 @@ public class CheckoutServiceImpl implements CheckoutService{
         customer.add(cart);
 
         cartRepository.save(cart);
-        return new PurchaseResponse(orderTrackingNumber);
+
+        if ((cart == null) && (cartItems == null) && (cartItems.isEmpty()) ) {
+
+            return new PurchaseResponse(errorMessage);
+
+        }
+        else {
+            return new PurchaseResponse(orderTrackingNumber);
+        }
     }
 
     private String generateOrderTrackingNumber() {

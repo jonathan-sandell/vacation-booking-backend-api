@@ -1,17 +1,17 @@
 package com.d288.jsande66.services;
 
 import lombok.Getter;
-import lombok.NonNull;
 import lombok.Setter;
 
 @Getter
 @Setter
 public class PurchaseResponse {
 
-    @NonNull
-    private String orderTrackingNumber;
+    private final String orderTrackingNumber;
+    private String errorMessage;
+
 
     public PurchaseResponse(String orderTrackingNumber) {
-
+        this.orderTrackingNumber = orderTrackingNumber;
     }
 }
