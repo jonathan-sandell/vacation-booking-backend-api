@@ -7,6 +7,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.util.Date;
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -37,13 +38,13 @@ public class Excursion {
     @UpdateTimestamp
     private Date last_update;
 
-    @Column(name = "vacation_id")
-    private Long vacationID;
+//    @Column(name = "vacation_id")
+//    private Long vacationID;
 
     @ManyToOne
-    @JoinColumn(name = "vacation_id", nullable = false, insertable = false, updatable = false)
+    @JoinColumn(name = "vacation_id", nullable = false)
     private Vacation vacationExcursion;
 
     @ManyToMany(mappedBy = "excursions")
-    private Set<CartItem> cartItems;
+    private Set<CartItem> cartItems = new HashSet<>();
 }

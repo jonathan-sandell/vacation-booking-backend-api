@@ -8,10 +8,12 @@ import lombok.Setter;
 public class PurchaseResponse {
 
     private final String orderTrackingNumber;
-    private String errorMessage;
+
 
 
     public PurchaseResponse(String orderTrackingNumber) {
         this.orderTrackingNumber = orderTrackingNumber;
     }
+
+
 }

@@ -29,18 +29,18 @@ public class CartItem {
     @UpdateTimestamp
     private Date lastUpdate;
 
-    @Column(name = "cart_id")
-    private Long cartID;
-
-    @Column(name = "vacation_id")
-    private Long vacationID;
+//    @Column(name = "cart_id")
+//    private Long cartID;
+//
+//    @Column(name = "vacation_id")
+//    private Long vacationID;
 
     @ManyToOne
-    @JoinColumn(name = "cart_id", nullable = false, insertable = false, updatable = false)
+    @JoinColumn(name = "cart_id", nullable = false)
     private Cart cart;
 
     @ManyToOne
-    @JoinColumn(name = "vacation_id", nullable = false, insertable = false, updatable = false)
+    @JoinColumn(name = "vacation_id", nullable = false)
     private Vacation vacation;
 
     @ManyToMany

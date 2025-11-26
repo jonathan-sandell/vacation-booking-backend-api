@@ -42,8 +42,16 @@ public class Division {
     @JoinColumn(name = "country_id", nullable = false, insertable = false, updatable = false)
     private Country country;
 
+
+
     public void setCountry(Country country) {
         setCountry_id(country.getId());
         this.country = country;
     }
+
+//    public Division(String url) {
+//
+//        String divisionID = url.substring(url.lastIndexOf('/') + 1);
+//        this.id = Long.parseLong(divisionID);
+//    }
 }

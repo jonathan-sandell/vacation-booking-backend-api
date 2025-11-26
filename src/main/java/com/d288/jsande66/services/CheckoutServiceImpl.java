@@ -1,6 +1,7 @@
 package com.d288.jsande66.services;
 
 import com.d288.jsande66.dao.CartRepository;
+import com.d288.jsande66.dao.CustomerRepository;
 import com.d288.jsande66.entities.Cart;
 import com.d288.jsande66.entities.CartItem;
 import com.d288.jsande66.entities.Customer;
@@ -16,40 +17,40 @@ import java.util.UUID;
 public class CheckoutServiceImpl implements CheckoutService{
 
     private CartRepository cartRepository;
+    private CustomerRepository customerRepository;
 
-    @Autowired
-    public CheckoutServiceImpl(CartRepository cartRepository) {
+
+    public CheckoutServiceImpl(CartRepository cartRepository, CustomerRepository customerRepository) {
 
         this.cartRepository = cartRepository;
+        this.customerRepository = customerRepository;
     }
+
+
+
     @Override
     @Transactional
     public PurchaseResponse placeOrder(Purchase purchase) {
 
         Cart cart = purchase.getCart();
-        cart.setStatus(StatusType.ordered);
 
         String orderTrackingNumber = generateOrderTrackingNumber();
         cart.setOrderTrackingNumber(orderTrackingNumber);
 
-        String errorMessage = "Cart cannot be empty.";
+
 
         Set<CartItem> cartItems = purchase.getCartItems();
         cartItems.forEach(cartItem -> cart.add(cartItem));
 
-        Customer customer = purchase.getCustomer();
-        customer.add(cart);
+//        Customer customer = purchase.getCustomer();
+  //      customer.add(cart);
+    //    customerRepository.save(customer);
 
-        cartRepository.save(cart);
+        cart.setStatus(StatusType.ordered);
+    cartRepository.save(cart);
 
-        if ((cart == null) && (cartItems == null) && (cartItems.isEmpty()) ) {
 
-            return new PurchaseResponse(errorMessage);
-
-        }
-        else {
-            return new PurchaseResponse(orderTrackingNumber);
-        }
+        return new PurchaseResponse(orderTrackingNumber);
     }
 
     private String generateOrderTrackingNumber() {

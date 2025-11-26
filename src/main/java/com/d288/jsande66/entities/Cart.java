@@ -42,11 +42,8 @@ public class Cart {
     @UpdateTimestamp
     private Date last_update;
 
-    @Column(name = "customer_id")
-    private Long customerID;
-
     @ManyToOne
-    @JoinColumn(name = "customer_id", nullable = false, insertable = false, updatable = false)
+    @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cart")

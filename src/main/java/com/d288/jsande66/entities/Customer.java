@@ -44,21 +44,21 @@ public class Customer {
     @Column(name = "postal_code", nullable = false)
     private String postal_code;
 
-    @Column(name = "division_id", nullable = false)
-    private Long division_id;
+//    @Column(name = "division_id", nullable = false)
+//    private Long division_id;
 
     @ManyToOne
-    @JoinColumn(name = "division_id", nullable = false, insertable = false, updatable = false)
+    @JoinColumn(name = "division_id", nullable = false)
     private Division division;
 
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "customer")
     private Set<Cart> carts = new HashSet<>();
 
-    public void add(Cart cart) {
+  /*  public void add(Cart cart) {
         if (carts != null) {
 
             carts.add(cart);
             cart.setCustomer(this);
         }
-    }
+    }*/
 }
